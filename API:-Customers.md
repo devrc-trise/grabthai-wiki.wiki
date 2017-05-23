@@ -1,3 +1,42 @@
+### Sign-in Customer using phone number
+
+* Method: POST
+* Path: /customers/phone_signin.json
+
+Sample request:
+```json
+{ "customer": {"phone_number": "123456789"} }
+```
+
+Sample Response for valid number (status 200):
+```json
+{
+  "customer": {
+    "id": 12,
+    "firstname": "Steven",
+    "lastname": "Avery",
+    "phone_number": "8592316191",
+    "email": "steven@gmail.com",
+    "street": null,
+    "city": null,
+    "postcode": null,
+    "country": null,
+    "fullname": "Romel Campos",
+    "api_client": {
+      "id": 15,
+      "name": "12-steven",
+      "token": "53e4a90525ac75106459f4dea66c364c4ff4034x"
+    }
+  }
+}
+```
+
+Sample response for invalid number (status 400):
+```json
+{ "messages": ["Invalid phone number."] }
+```
+
+
 ### Checking if customer exists
 
 * Method: POST
@@ -5,7 +44,7 @@
 
 Request body:
 ```json
-{ "customer": {"phone_number": "123456789"} }
+{ "customer": {"email": "steven@todo.nu"} }
 ```
 
 Sample response if doesn't exist:
