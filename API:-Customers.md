@@ -1,7 +1,12 @@
 ### Checking if customer exists
 
 * Method: POST
-* Path: /customers/check_existence.json?email={email}
+* Path: /customers/check_existence.json
+
+Request body:
+```json
+{ "customer": {"phone_number": "123456789"} }
+```
 
 Sample response if doesn't exist:
 ```json
