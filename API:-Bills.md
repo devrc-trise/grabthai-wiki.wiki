@@ -83,34 +83,42 @@ Sample Response:
 ```
 
 
-### Check Bill Payment Status
+### Check Bill Payment and Till Integration Status
 
 * Method: GET
-* Path: /bills/{bill_id}/payment_status.json
+* Path: /bills/{bill_id}/status.json
 
-Kiosk should call the payment status API immediately after submitting a bill. And should continue to do status check periodically until:
-* response code is 200 and Complete is equal to '1' (Transaction has been approved.)
-* response code is 400 (Transaction has been cancelled/declined. See messages field for error details.)
+Kiosk should call the status API immediately after submitting a bill to check payment status and till status. And should continue to do status check periodically until:
+* response code is 200 and status is equal to 'PROCESSED' (Payment has been approved and bill has been accepted by the till)
+* response code is 400 (Either payment has been cancelled/declined or till integration failed. See messages field for error details.)
 
-Sample response:
+There are three statuses to check if response code is 200:
+* PROCESSING_PAYMENT (see Src field for payment status)
+* PROCESSING_TILL
+* PROCESSED
+
+Sample response (PROCESSING_PAYMENT):
 ```json
 {
-  "TxnType": "Status",
-  "TxnRef": [
-    "T-907933347",
-    "T-907933347"
-  ],
-  "StatusId": "3",
-  "TxnStatusId": "2",
-  "Complete": "0",
-  "ReCo": null,
-  "Tmo": "20",
-  "DL1": " PRESENT\/INSERT",
-  "DL2": " SWIPE CARD",
-  "B1": {
-    "en": "0"
-  },
-  "B2": "CANCEL"
+  "status": "PROCESSING_PAYMENT",
+  "Scr": {
+    "TxnType": "Status",
+    "TxnRef": [
+      "T-907933347",
+      "T-907933347"
+    ],
+    "StatusId": "3",
+    "TxnStatusId": "2",
+    "Complete": "0",
+    "ReCo": null,
+    "Tmo": "20",
+    "DL1": " PRESENT\/INSERT",
+    "DL2": " SWIPE CARD",
+    "B1": {
+      "en": "0"
+    },
+    "B2": "CANCEL"
+  }
 }
 ```
 
@@ -127,6 +135,20 @@ List of TxnStatusId values:
 * 7 - Verifying Signature
 * 8 - Display Result
 
+
+Sample response (PROCESSING_TILL):
+```json
+{
+  "status": "PROCESSING_TILL"
+}
+```
+
+Sample response (PROCESSED):
+```json
+{
+  "status": "PROCESSED"
+}
+```
 
 
 ### References
