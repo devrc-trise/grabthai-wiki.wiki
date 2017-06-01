@@ -1,15 +1,3 @@
-### Bill Status
-
-* `ACCEPTED`: Initial bill status. The bill is saved locally with no payment and integrations yet.
-* `PAID`: Braintree payment successful
-* `SUBMITTED_TO_DELIVERY`: The bill is submitted to the integrated delivery successfully.
-* `SUBMITTED_TO_TILL`: The bill is submitted to the integrated till successfully.
-* `FAILED`: the order failed. Check https://grabthai.vhord.co.uk/admin#/venues/<venue_id>/bills/<bill_id> for error details.
-* `REFUNDED`: Payment refunded.
-* `VOIDED`: Payment voided. The system will automatically void the payment when there are errors on integrations. Check https://grabthai.vhord.co.uk/admin#/venues/<venue_id>/bills/<bill_id> for error details.
-* `DECLINED`: Payment declined, check payment's provider_payment_response for more info.
-
-
 ### Create a Bill with Kiosk
 
 * Method: POST
