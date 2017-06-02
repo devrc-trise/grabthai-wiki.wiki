@@ -71,6 +71,9 @@ Sample Response:
 ```
 
 
+***
+
+
 ### Check Bill Payment and Till Integration Status
 
 * Method: GET
@@ -138,6 +141,14 @@ Sample response (PROCESSED):
 }
 ```
 
-
-### References
+#### Payment API Documentation
 * [PaymentExpress HIT Integration](https://trello-attachments.s3.amazonaws.com/58fa1abe8e81e9383561da12/58fa2b239bd2e113cf64d26a/2cc4b2760aae3c129cf7cab2baf9b58b/HIT_Intergration_Guide.pdf)
+
+
+***
+
+
+### Send Receipt
+
+* Method: POST
+* Path: /bills/{bill_id}/receipt.json
