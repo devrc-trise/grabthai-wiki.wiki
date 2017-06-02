@@ -152,3 +152,10 @@ Sample response (PROCESSED):
 
 * Method: POST
 * Path: /bills/{bill_id}/receipt.json
+
+Sample request:
+```json
+{
+  "email": "nil@todo.nu"
+}
+```
