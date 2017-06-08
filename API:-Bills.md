@@ -9,7 +9,7 @@ Sample request:
   "bill": {
     "venue_id": 1,
     "customer_id": 1,
-    "service_type": "Kiosk",
+    "service_type": "KioskTakeAway",
     "terminal_station_id": "4020828086",
     "device_id": "Device 1",
     "pos_name": "POS 1",
@@ -25,6 +25,8 @@ Sample request:
   }
 }
 ```
+
+`service_type` valid values are: KioskTakeAway and KioskEatIn
 
 The `terminal_station_id` field should be configurable on iOS settings so you can easily switch a payment terminal.
 
