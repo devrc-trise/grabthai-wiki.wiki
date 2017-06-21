@@ -8,7 +8,7 @@ Sample request:
 {
   "bill": {
     "venue_id": 1,
-    "customer_id": 1, // For guest users, use guest_user field (i.e. "guest_user": "John Doe")
+    "customer_id": 1,
     "service_type": "KioskTakeAway",
     "terminal_station_id": "4020828086",
     "device_id": "Device 1",
@@ -29,6 +29,8 @@ Sample request:
 `service_type` valid values are: KioskTakeAway and KioskEatIn
 
 The `terminal_station_id` field should be configurable on iOS settings so you can easily switch a payment terminal.
+
+For guest users, replace customer_id field with guest_user (i.e. "guest_user": "John Doe")
 
 Sample Response:
 ```json
