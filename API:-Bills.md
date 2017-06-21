@@ -8,7 +8,7 @@ Sample request:
 {
   "bill": {
     "venue_id": 1,
-    "customer_id": 1,
+    "customer_id": 1, // For guest users, use guest_user field (i.e. "guest_user": "John Doe")
     "service_type": "KioskTakeAway",
     "terminal_station_id": "4020828086",
     "device_id": "Device 1",
