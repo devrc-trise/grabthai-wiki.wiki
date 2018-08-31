@@ -170,7 +170,7 @@ Sample request:
 
 ## Pay with iZettle
 
-Same flow with payment express but transaction is done on ios side and there's an additional step for updating the bill's payment status. Kiosk should still be polling status endpoint. Kiosk will know what payment method to use by checking venue details API, look for `kiosk_payment` field, value should either be payment_express or izettle.
+Same flow with payment express but transaction is done on ios side and there's an additional step for updating the bill's payment status. Kiosk should still be polling status endpoint. Kiosk will know what payment method to use by checking venue details endpoint, look for `kiosk_payment` field, value should either be payment_express or izettle.
 
 ### Notify server that a payment has been made
 
