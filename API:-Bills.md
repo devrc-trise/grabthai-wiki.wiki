@@ -19,7 +19,7 @@ Sample request:
       "line_items_attributes": [{
         "quantity": 1,
         "product_id": 67,
-        "options": [171, 173] //note: these are option value ids
+        "options": [171, 173]
       }]
     }]
   }
@@ -163,3 +163,84 @@ Sample request:
   "email": "nil@todo.nu"
 }
 ```
+
+
+***
+
+
+## Pay with iZettle
+
+Same flow with payment express but transaction is done on ios side and there's an additional step for updating the bill's payment status. Kiosk should still be polling status endpoint.
+
+### Notify server that a payment has been made
+
+* Method: POST
+* Path: /bills/payment_notifications.json
+
+Sample request:
+```json
+{
+  "bill_id": 396,
+  "status": "PAID",
+  "info": { "referenceNumber": 123, "cardBrand": "Visa", "amount": 5.55 }
+}
+```
+
+`bill_id` - required  
+`status` - required; valid values are "PAID" and "REFUNDED"  
+`info`   - required; izettle payment info see https://github.com/iZettle/sdk-ios#izettleoperationcompletion
+
+
+***
+
+
+## Refund with iZettle
+
+Refund will also take place on ios side. To do this: 
+1. we need to mark bills for refund on CMS
+2. kiosk will fetch all bills marked for refund (scoped by venue)
+3. kiosk will refund the bill with iZettle refund SDK (https://github.com/iZettle/sdk-ios#refunding)
+4. notify server about the refund
+
+### Fetch bills marked for refund
+
+* Method: GET
+* Path: /bills/refund_requests.json?venue_id={venue_id}
+
+Sample response:
+```json
+{
+  "bills": [
+    {
+      "id": 396,
+      "uuid": "8f13933c-c88f-45d0-991b-ed8bfaa7c33a",
+      "payment": {
+        "id": 389,
+        "amount": 5.55,
+        "provider": "izettle",
+        "payment_method": "Visa",
+        "remote_id": "123",
+        "provider_payment_response": "{\"referenceNumber\":123,\"cardBrand\":\"Visa\"}"
+      }
+    }
+  ]
+}
+```
+
+### Notify server that a refund has been made
+
+* Method: POST
+* Path: /bills/payment_notifications.json
+
+Sample request:
+```json
+{
+  "bill_id": 396,
+  "status": "REFUNDED",
+  "info": { "referenceNumber": 123, "refundReferenceNumber": 234, "cardBrand": "Visa", "amount": 5.55 }
+}
+```
+
+`bill_id` - required  
+`status` - required; valid values are "PAID" and "REFUNDED"  
+`info`   - required; izettle refund info
